@@ -1,0 +1,15 @@
+[project]
+name = "learning"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "keras>=3.15.1",
+    "lime>=0.2.0.1",
+    "pandas>=3.1.1",
+    "qiskit>=2.6.2",
+    "qiskit-aer>=0.18.4",
+    "seaborn>=0.13.2",
+    "shap>=0.54.1",
+    "tensorflow>=2.22.0rc1",
+    "xgboost>=3.4.1",
+]

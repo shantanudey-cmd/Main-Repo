@@ -1,0 +1,3816 @@
+{
+  "source_folder": "C:\\Users\\BITS\\GitHub\\patches",
+  "annotation_folder": "C:\\Users\\BITS\\GitHub\\patches\\Patches_Label",
+  "total_images": 240,
+  "flagged_images": 60,
+  "annotation_comparison": {
+    "label_source": "Pascal VOC XML: an image is anomalous if its XML has >=1 <object>.",
+    "evaluation_unit": "image",
+    "matched_images": 223,
+    "unmatched_images": [
+      "patches_1.jpg",
+      "patches_10.jpg",
+      "patches_100.jpg",
+      "patches_101.jpg",
+      "patches_102.jpg",
+      "patches_103.jpg",
+      "patches_9.jpg",
+      "patches_90.jpg",
+      "patches_91.jpg",
+      "patches_92.jpg",
+      "patches_93.jpg",
+      "patches_94.jpg",
+      "patches_95.jpg",
+      "patches_96.jpg",
+      "patches_97.jpg",
+      "patches_98.jpg",
+      "patches_99.jpg"
+    ],
+    "annotations_without_matching_image": [],
+    "ground_truth_anomalies": 223,
+    "ground_truth_normals": 0,
+    "confusion_matrix": {
+      "rows": [
+        "actual_anomaly",
+        "actual_normal"
+      ],
+      "columns": [
+        "predicted_anomaly",
+        "predicted_normal"
+      ],
+      "values": [
+        [
+          56,
+          167
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "true_positive": 56,
+        "false_negative": 167,
+        "false_positive": 0,
+        "true_negative": 0
+      }
+    },
+    "metrics": {
+      "accuracy": 0.2511,
+      "precision": 1.0,
+      "recall_sensitivity": 0.2511,
+      "specificity": null,
+      "f1_score": 0.4014
+    },
+    "interpretation": "Specificity is undefined because no annotated normal images were present. Accuracy and precision are therefore not a balanced measure of anomaly-detection performance; the reported accuracy equals recall for this all-positive annotated subset."
+  },
+  "method": "Mean Shift estimates the appearance-mode count. Spectral Clustering segments normalized grayscale and spatial pixel features. Clustering runs on a downscaled image; detected masks are enlarged with nearest neighbor interpolation for the highlighted originals.",
+  "anomaly_rule": "Flag a segment when its area is between 0.0050 and 0.1800 of the image and its mean intensity differs from the image median by at least 2 robust standard deviations (1.4826 * median absolute deviation). An image is flagged if any segment qualifies. This unsupervised screening heuristic is not a ground-truth diagnosis.",
+  "parameters": {
+    "resize": "24x24 bilinear",
+    "meanshift_bandwidth": 0.2,
+    "meanshift_min_bin_frequency": 8,
+    "spectral_cluster_count": "Mean Shift mode count clipped to 3..6",
+    "spectral_neighbors": 10,
+    "random_state": 42,
+    "contrast_threshold_robust_z": 2.0,
+    "min_segment_area_fraction": 0.005,
+    "max_segment_area_fraction": 0.18
+  },
+  "elapsed_seconds": 132.2,
+  "images": [
+    {
+      "image": "patches_1.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_10.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_100.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_101.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 14,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_102.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 10.76,
+      "max_contrast_robust_z": 2.443,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 10.76,
+          "mean_intensity_0_255": 92.8,
+          "contrast_robust_z": 2.443,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_103.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 13.72,
+      "max_contrast_robust_z": 2.418,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 69.9,
+          "contrast_robust_z": 2.418,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_104.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_104.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_105.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_105.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 14,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_106.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_106.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_107.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_107.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_108.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_108.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_109.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_109.xml",
+      "anomaly_area_percent": 13.89,
+      "max_contrast_robust_z": 2.021,
+      "mean_shift_modes": 7,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 13.89,
+          "mean_intensity_0_255": 57.1,
+          "contrast_robust_z": 2.021,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_11.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_11.xml",
+      "anomaly_area_percent": 12.33,
+      "max_contrast_robust_z": 2.086,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 12.33,
+          "mean_intensity_0_255": 76.7,
+          "contrast_robust_z": 2.086,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_110.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_110.xml",
+      "anomaly_area_percent": 10.94,
+      "max_contrast_robust_z": 2.045,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 10.94,
+          "mean_intensity_0_255": 67.8,
+          "contrast_robust_z": 2.045,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_111.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_111.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_112.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_112.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_113.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_113.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_114.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_114.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_115.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_115.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_116.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_116.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_117.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_117.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_118.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_118.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_119.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_119.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_12.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_12.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_120.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_120.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_121.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_121.xml",
+      "anomaly_area_percent": 19.62,
+      "max_contrast_robust_z": 3.296,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 10.24,
+          "mean_intensity_0_255": 82.6,
+          "contrast_robust_z": 2.514,
+          "direction": "dark"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 9.38,
+          "mean_intensity_0_255": 56.5,
+          "contrast_robust_z": 3.296,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_122.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_122.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_123.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_123.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_124.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_124.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_125.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_125.xml",
+      "anomaly_area_percent": 18.23,
+      "max_contrast_robust_z": 3.002,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 1.91,
+          "mean_intensity_0_255": 57.7,
+          "contrast_robust_z": 3.002,
+          "direction": "dark"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 16.32,
+          "mean_intensity_0_255": 80.5,
+          "contrast_robust_z": 2.389,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_126.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_126.xml",
+      "anomaly_area_percent": 16.49,
+      "max_contrast_robust_z": 2.098,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 16.49,
+          "mean_intensity_0_255": 79.4,
+          "contrast_robust_z": 2.098,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_127.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_127.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_128.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_128.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_129.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_129.xml",
+      "anomaly_area_percent": 4.51,
+      "max_contrast_robust_z": 3.867,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 4.51,
+          "mean_intensity_0_255": 96.9,
+          "contrast_robust_z": 3.867,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_13.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_13.xml",
+      "anomaly_area_percent": 11.28,
+      "max_contrast_robust_z": 2.357,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 11.28,
+          "mean_intensity_0_255": 85.1,
+          "contrast_robust_z": 2.357,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_130.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_130.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_131.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_131.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_132.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_132.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_133.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_133.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_134.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_134.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_135.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_135.xml",
+      "anomaly_area_percent": 9.38,
+      "max_contrast_robust_z": 3.036,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 9.38,
+          "mean_intensity_0_255": 99.5,
+          "contrast_robust_z": 3.036,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_136.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_136.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_137.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_137.xml",
+      "anomaly_area_percent": 10.94,
+      "max_contrast_robust_z": 2.672,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 10.94,
+          "mean_intensity_0_255": 179.0,
+          "contrast_robust_z": 2.672,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_138.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_138.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_139.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_139.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_14.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_14.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_140.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_140.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_141.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_141.xml",
+      "anomaly_area_percent": 14.06,
+      "max_contrast_robust_z": 2.399,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 14.06,
+          "mean_intensity_0_255": 72.3,
+          "contrast_robust_z": 2.399,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_142.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_142.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_143.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_143.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_144.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_144.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_145.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_145.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_146.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_146.xml",
+      "anomaly_area_percent": 4.17,
+      "max_contrast_robust_z": 2.311,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 4,
+          "area_percent": 4.17,
+          "mean_intensity_0_255": 75.1,
+          "contrast_robust_z": 2.311,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_147.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_147.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_148.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_148.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_149.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_149.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_15.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_15.xml",
+      "anomaly_area_percent": 11.63,
+      "max_contrast_robust_z": 2.03,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 4,
+          "area_percent": 11.63,
+          "mean_intensity_0_255": 70.6,
+          "contrast_robust_z": 2.03,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_150.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_150.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_151.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_151.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_152.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_152.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_153.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_153.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_154.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_154.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_155.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_155.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_156.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_156.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_157.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_157.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_158.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_158.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_159.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_159.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_16.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_16.xml",
+      "anomaly_area_percent": 35.76,
+      "max_contrast_robust_z": 2.532,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 3,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 13.54,
+          "mean_intensity_0_255": 80.4,
+          "contrast_robust_z": 2.532,
+          "direction": "dark"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 13.54,
+          "mean_intensity_0_255": 100.2,
+          "contrast_robust_z": 2.138,
+          "direction": "dark"
+        },
+        {
+          "cluster": 5,
+          "area_percent": 8.68,
+          "mean_intensity_0_255": 105.5,
+          "contrast_robust_z": 2.033,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_160.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_160.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_161.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_161.xml",
+      "anomaly_area_percent": 40.62,
+      "max_contrast_robust_z": 4.697,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 3,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 13.02,
+          "mean_intensity_0_255": 95.7,
+          "contrast_robust_z": 4.697,
+          "direction": "dark"
+        },
+        {
+          "cluster": 2,
+          "area_percent": 13.89,
+          "mean_intensity_0_255": 161.8,
+          "contrast_robust_z": 2.467,
+          "direction": "dark"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 147.1,
+          "contrast_robust_z": 2.963,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_162.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_162.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_163.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_163.xml",
+      "anomaly_area_percent": 13.54,
+      "max_contrast_robust_z": 2.024,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 4,
+          "area_percent": 13.54,
+          "mean_intensity_0_255": 238.0,
+          "contrast_robust_z": 2.024,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_164.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_164.xml",
+      "anomaly_area_percent": 11.11,
+      "max_contrast_robust_z": 2.336,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 11.11,
+          "mean_intensity_0_255": 77.0,
+          "contrast_robust_z": 2.336,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_165.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_165.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_166.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_166.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_167.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_167.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_168.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 7,
+      "annotation_file": "patches_168.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_169.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_169.xml",
+      "anomaly_area_percent": 22.22,
+      "max_contrast_robust_z": 2.333,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 8.51,
+          "mean_intensity_0_255": 118.6,
+          "contrast_robust_z": 2.129,
+          "direction": "bright"
+        },
+        {
+          "cluster": 5,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 125.6,
+          "contrast_robust_z": 2.333,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_17.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_17.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_170.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_170.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_171.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_171.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_172.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_172.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_173.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_173.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_174.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_174.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_175.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_175.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_176.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_176.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_177.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_177.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_178.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_178.xml",
+      "anomaly_area_percent": 14.58,
+      "max_contrast_robust_z": 3.269,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 14.58,
+          "mean_intensity_0_255": 154.9,
+          "contrast_robust_z": 3.269,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_179.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_179.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_18.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_18.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_180.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_180.xml",
+      "anomaly_area_percent": 27.43,
+      "max_contrast_robust_z": 2.301,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 11.28,
+          "mean_intensity_0_255": 114.6,
+          "contrast_robust_z": 2.301,
+          "direction": "bright"
+        },
+        {
+          "cluster": 5,
+          "area_percent": 16.15,
+          "mean_intensity_0_255": 112.7,
+          "contrast_robust_z": 2.239,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_181.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_181.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_182.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_182.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_183.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_183.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_184.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 7,
+      "annotation_file": "patches_184.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_185.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_185.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_186.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_186.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_187.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 8,
+      "annotation_file": "patches_187.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_188.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_188.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_189.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_189.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_19.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_19.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_190.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 7,
+      "annotation_file": "patches_190.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_191.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_191.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_192.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_192.xml",
+      "anomaly_area_percent": 22.57,
+      "max_contrast_robust_z": 4.485,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 10.24,
+          "mean_intensity_0_255": 109.3,
+          "contrast_robust_z": 4.22,
+          "direction": "bright"
+        },
+        {
+          "cluster": 3,
+          "area_percent": 12.33,
+          "mean_intensity_0_255": 114.5,
+          "contrast_robust_z": 4.485,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_193.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_193.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_194.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_194.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_195.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_195.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_196.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_196.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_197.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_197.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_198.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_198.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_199.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_199.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_2.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_2.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_20.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_20.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_200.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_200.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_201.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_201.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 14,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_202.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_202.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_203.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_203.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_204.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_204.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_205.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_205.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_206.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_206.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_207.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_207.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_208.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_208.xml",
+      "anomaly_area_percent": 27.6,
+      "max_contrast_robust_z": 3.173,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 15.28,
+          "mean_intensity_0_255": 119.0,
+          "contrast_robust_z": 2.387,
+          "direction": "bright"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 12.33,
+          "mean_intensity_0_255": 142.9,
+          "contrast_robust_z": 3.173,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_209.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_209.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_21.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_21.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_210.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_210.xml",
+      "anomaly_area_percent": 6.6,
+      "max_contrast_robust_z": 2.737,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 6.6,
+          "mean_intensity_0_255": 191.3,
+          "contrast_robust_z": 2.737,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_211.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_211.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_212.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_212.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_213.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_213.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_214.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_214.xml",
+      "anomaly_area_percent": 27.43,
+      "max_contrast_robust_z": 2.535,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 67.6,
+          "contrast_robust_z": 2.055,
+          "direction": "bright"
+        },
+        {
+          "cluster": 3,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 76.1,
+          "contrast_robust_z": 2.535,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_215.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_215.xml",
+      "anomaly_area_percent": 13.72,
+      "max_contrast_robust_z": 2.259,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 157.6,
+          "contrast_robust_z": 2.259,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_216.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_216.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_217.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_217.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_218.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_218.xml",
+      "anomaly_area_percent": 7.81,
+      "max_contrast_robust_z": 3.666,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 7.81,
+          "mean_intensity_0_255": 96.2,
+          "contrast_robust_z": 3.666,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_219.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_219.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_22.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_22.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_220.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_220.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_221.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_221.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_222.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_222.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_223.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_223.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_224.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_224.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_225.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_225.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_226.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_226.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_227.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_227.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_228.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_228.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_229.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_229.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_23.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_23.xml",
+      "anomaly_area_percent": 23.09,
+      "max_contrast_robust_z": 2.427,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 13.19,
+          "mean_intensity_0_255": 158.8,
+          "contrast_robust_z": 2.427,
+          "direction": "bright"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 9.9,
+          "mean_intensity_0_255": 145.4,
+          "contrast_robust_z": 2.105,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_230.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_230.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_231.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_231.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_232.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_232.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_233.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_233.xml",
+      "anomaly_area_percent": 14.93,
+      "max_contrast_robust_z": 2.112,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 14.93,
+          "mean_intensity_0_255": 101.2,
+          "contrast_robust_z": 2.112,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_234.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_234.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_235.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_235.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_236.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_236.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_237.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_237.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_238.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_238.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_239.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_239.xml",
+      "anomaly_area_percent": 13.72,
+      "max_contrast_robust_z": 2.101,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 13.72,
+          "mean_intensity_0_255": 188.9,
+          "contrast_robust_z": 2.101,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_24.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_24.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_240.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_240.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_25.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_25.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_26.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_26.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_27.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_27.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_28.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_28.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_29.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_29.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_3.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_3.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_30.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_30.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_31.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_31.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_32.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_32.xml",
+      "anomaly_area_percent": 26.74,
+      "max_contrast_robust_z": 2.38,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 14.58,
+          "mean_intensity_0_255": 93.9,
+          "contrast_robust_z": 2.377,
+          "direction": "bright"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 12.15,
+          "mean_intensity_0_255": 93.9,
+          "contrast_robust_z": 2.38,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_33.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_33.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_34.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_34.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_35.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_35.xml",
+      "anomaly_area_percent": 9.55,
+      "max_contrast_robust_z": 2.324,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 9.55,
+          "mean_intensity_0_255": 90.4,
+          "contrast_robust_z": 2.324,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_36.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_36.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_37.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_37.xml",
+      "anomaly_area_percent": 11.46,
+      "max_contrast_robust_z": 2.114,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 11.46,
+          "mean_intensity_0_255": 104.3,
+          "contrast_robust_z": 2.114,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_38.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_38.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_39.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_39.xml",
+      "anomaly_area_percent": 2.08,
+      "max_contrast_robust_z": 4.019,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 2.08,
+          "mean_intensity_0_255": 83.4,
+          "contrast_robust_z": 4.019,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_4.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_4.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_40.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_40.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_41.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_41.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_42.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_42.xml",
+      "anomaly_area_percent": 25.87,
+      "max_contrast_robust_z": 9.698,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 10.59,
+          "mean_intensity_0_255": 164.6,
+          "contrast_robust_z": 5.422,
+          "direction": "dark"
+        },
+        {
+          "cluster": 3,
+          "area_percent": 15.28,
+          "mean_intensity_0_255": 101.2,
+          "contrast_robust_z": 9.698,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_43.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_43.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_44.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_44.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_45.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_45.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_46.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_46.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_47.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_47.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_48.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_48.xml",
+      "anomaly_area_percent": 5.56,
+      "max_contrast_robust_z": 2.673,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 5.56,
+          "mean_intensity_0_255": 67.3,
+          "contrast_robust_z": 2.673,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_49.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_49.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_5.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_5.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_50.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_50.xml",
+      "anomaly_area_percent": 11.81,
+      "max_contrast_robust_z": 11.476,
+      "mean_shift_modes": 6,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 4,
+          "area_percent": 5.56,
+          "mean_intensity_0_255": 91.9,
+          "contrast_robust_z": 11.476,
+          "direction": "dark"
+        },
+        {
+          "cluster": 5,
+          "area_percent": 6.25,
+          "mean_intensity_0_255": 120.5,
+          "contrast_robust_z": 9.328,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_51.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_51.xml",
+      "anomaly_area_percent": 16.32,
+      "max_contrast_robust_z": 2.029,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 16.32,
+          "mean_intensity_0_255": 126.3,
+          "contrast_robust_z": 2.029,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_52.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_52.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_53.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_53.xml",
+      "anomaly_area_percent": 22.92,
+      "max_contrast_robust_z": 2.575,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 1,
+          "area_percent": 10.24,
+          "mean_intensity_0_255": 98.8,
+          "contrast_robust_z": 2.575,
+          "direction": "dark"
+        },
+        {
+          "cluster": 2,
+          "area_percent": 12.67,
+          "mean_intensity_0_255": 117.7,
+          "contrast_robust_z": 2.178,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_54.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_54.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_55.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_55.xml",
+      "anomaly_area_percent": 14.58,
+      "max_contrast_robust_z": 6.546,
+      "mean_shift_modes": 7,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 14.58,
+          "mean_intensity_0_255": 90.4,
+          "contrast_robust_z": 6.546,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_56.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_56.xml",
+      "anomaly_area_percent": 4.69,
+      "max_contrast_robust_z": 2.84,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 4.69,
+          "mean_intensity_0_255": 44.3,
+          "contrast_robust_z": 2.84,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_57.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_57.xml",
+      "anomaly_area_percent": 15.62,
+      "max_contrast_robust_z": 4.25,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 15.62,
+          "mean_intensity_0_255": 119.6,
+          "contrast_robust_z": 4.25,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_58.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_58.xml",
+      "anomaly_area_percent": 3.99,
+      "max_contrast_robust_z": 2.591,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 3.99,
+          "mean_intensity_0_255": 59.2,
+          "contrast_robust_z": 2.591,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_59.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_59.xml",
+      "anomaly_area_percent": 15.97,
+      "max_contrast_robust_z": 4.49,
+      "mean_shift_modes": 6,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 9.2,
+          "mean_intensity_0_255": 110.8,
+          "contrast_robust_z": 4.02,
+          "direction": "dark"
+        },
+        {
+          "cluster": 5,
+          "area_percent": 6.77,
+          "mean_intensity_0_255": 96.9,
+          "contrast_robust_z": 4.49,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_6.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_6.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_60.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_60.xml",
+      "anomaly_area_percent": 14.41,
+      "max_contrast_robust_z": 3.039,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 14.41,
+          "mean_intensity_0_255": 98.9,
+          "contrast_robust_z": 3.039,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_61.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_61.xml",
+      "anomaly_area_percent": 6.77,
+      "max_contrast_robust_z": 4.405,
+      "mean_shift_modes": 7,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 6.77,
+          "mean_intensity_0_255": 90.0,
+          "contrast_robust_z": 4.405,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_62.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_62.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_63.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_63.xml",
+      "anomaly_area_percent": 6.94,
+      "max_contrast_robust_z": 4.349,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 6.94,
+          "mean_intensity_0_255": 106.5,
+          "contrast_robust_z": 4.349,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_64.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_64.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_65.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_65.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_66.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_66.xml",
+      "anomaly_area_percent": 9.2,
+      "max_contrast_robust_z": 2.316,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 9.2,
+          "mean_intensity_0_255": 83.5,
+          "contrast_robust_z": 2.316,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_67.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_67.xml",
+      "anomaly_area_percent": 9.03,
+      "max_contrast_robust_z": 2.627,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 9.03,
+          "mean_intensity_0_255": 82.3,
+          "contrast_robust_z": 2.627,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_68.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_68.xml",
+      "anomaly_area_percent": 6.25,
+      "max_contrast_robust_z": 3.179,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 6.25,
+          "mean_intensity_0_255": 70.4,
+          "contrast_robust_z": 3.179,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_69.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_69.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_7.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_7.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_70.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_70.xml",
+      "anomaly_area_percent": 26.04,
+      "max_contrast_robust_z": 2.25,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 10.24,
+          "mean_intensity_0_255": 165.9,
+          "contrast_robust_z": 2.25,
+          "direction": "bright"
+        },
+        {
+          "cluster": 4,
+          "area_percent": 15.8,
+          "mean_intensity_0_255": 160.7,
+          "contrast_robust_z": 2.079,
+          "direction": "bright"
+        }
+      ]
+    },
+    {
+      "image": "patches_71.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_71.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_72.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_72.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_73.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_73.xml",
+      "anomaly_area_percent": 2.08,
+      "max_contrast_robust_z": 2.586,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 2.08,
+          "mean_intensity_0_255": 68.6,
+          "contrast_robust_z": 2.586,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_74.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_74.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_75.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_75.xml",
+      "anomaly_area_percent": 21.88,
+      "max_contrast_robust_z": 2.619,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 2,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 7.81,
+          "mean_intensity_0_255": 80.0,
+          "contrast_robust_z": 2.619,
+          "direction": "dark"
+        },
+        {
+          "cluster": 1,
+          "area_percent": 14.06,
+          "mean_intensity_0_255": 95.3,
+          "contrast_robust_z": 2.223,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_76.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_76.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_77.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_77.xml",
+      "anomaly_area_percent": 9.03,
+      "max_contrast_robust_z": 2.21,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 9.03,
+          "mean_intensity_0_255": 68.3,
+          "contrast_robust_z": 2.21,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_78.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_78.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_79.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_79.xml",
+      "anomaly_area_percent": 6.77,
+      "max_contrast_robust_z": 3.05,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 6.77,
+          "mean_intensity_0_255": 79.5,
+          "contrast_robust_z": 3.05,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_8.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_8.xml",
+      "anomaly_area_percent": 12.33,
+      "max_contrast_robust_z": 2.17,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 3,
+          "area_percent": 12.33,
+          "mean_intensity_0_255": 70.5,
+          "contrast_robust_z": 2.17,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_80.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_80.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_81.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 5,
+      "annotation_file": "patches_81.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 7,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_82.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_82.xml",
+      "anomaly_area_percent": 10.94,
+      "max_contrast_robust_z": 4.905,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 0,
+          "area_percent": 10.94,
+          "mean_intensity_0_255": 68.1,
+          "contrast_robust_z": 4.905,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_83.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_83.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_84.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 3,
+      "annotation_file": "patches_84.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 13,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_85.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 2,
+      "annotation_file": "patches_85.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_86.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 1,
+      "annotation_file": "patches_86.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_87.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_87.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_88.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 4,
+      "annotation_file": "patches_88.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_89.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": true,
+      "annotation_object_count": 6,
+      "annotation_file": "patches_89.xml",
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_9.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 16.84,
+      "max_contrast_robust_z": 2.381,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 2,
+          "area_percent": 16.84,
+          "mean_intensity_0_255": 76.5,
+          "contrast_robust_z": 2.381,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_90.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_91.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_92.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 11,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_93.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_94.jpg",
+      "anomaly_detected": true,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 5.21,
+      "max_contrast_robust_z": 3.931,
+      "mean_shift_modes": 8,
+      "spectral_clusters": 6,
+      "anomalous_segments": 1,
+      "segments": [
+        {
+          "cluster": 5,
+          "area_percent": 5.21,
+          "mean_intensity_0_255": 90.4,
+          "contrast_robust_z": 3.931,
+          "direction": "dark"
+        }
+      ]
+    },
+    {
+      "image": "patches_95.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_96.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_97.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 10,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_98.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 9,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    },
+    {
+      "image": "patches_99.jpg",
+      "anomaly_detected": false,
+      "ground_truth_anomaly": null,
+      "annotation_object_count": null,
+      "annotation_file": null,
+      "anomaly_area_percent": 0.0,
+      "max_contrast_robust_z": 0.0,
+      "mean_shift_modes": 12,
+      "spectral_clusters": 6,
+      "anomalous_segments": 0,
+      "segments": []
+    }
+  ]
+}

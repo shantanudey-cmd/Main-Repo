@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Bokeh Plot</title>
+    <style>
+      html, body {
+        box-sizing: border-box;
+        display: flow-root;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+<script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.10.2.min.js"></script>
+<script>
+Bokeh.set_log_level("info");
+</script>
+  </head>
+  <body>
+    <div id="b34834fb-9d3b-4251-8c6b-9df82a57cecc" data-root-id="p1614" style="display: contents;"></div>
+  
+    <script type="application/json" id="e3c09cc2-ec1e-428e-a6b7-7f052f4e171e">
+      {"2627049c-0871-4018-9064-356a4fcfb27a":{"version":"3.10.2","title":"Bokeh Application","config":{"type":"object","name":"DocumentConfig","id":"p1657","attributes":{"notifications":{"type":"object","name":"Notifications","id":"p1658"}}},"roots":[{"type":"object","name":"Figure","id":"p1614","attributes":{"x_range":{"type":"object","name":"DataRange1d","id":"p1615"},"y_range":{"type":"object","name":"DataRange1d","id":"p1616"},"x_scale":{"type":"object","name":"LinearScale","id":"p1623"},"y_scale":{"type":"object","name":"LinearScale","id":"p1624"},"title":{"type":"object","name":"Title","id":"p1621","attributes":{"text":"Scatter Plot in Bokeh"}},"renderers":[{"type":"object","name":"GlyphRenderer","id":"p1654","attributes":{"data_source":{"type":"object","name":"ColumnDataSource","id":"p1648","attributes":{"selected":{"type":"object","name":"Selection","id":"p1649","attributes":{"indices":[],"line_indices":[]}},"selection_policy":{"type":"object","name":"UnionRenderers","id":"p1650"},"data":{"type":"map","entries":[["x",[1,2,3,4,5]],["y",[5,7,2,2,4]]]}}},"view":{"type":"object","name":"CDSView","id":"p1655","attributes":{"filter":{"type":"object","name":"AllIndices","id":"p1656"}}},"glyph":{"type":"object","name":"Scatter","id":"p1651","attributes":{"x":{"type":"field","field":"x"},"y":{"type":"field","field":"y"},"size":{"type":"value","value":10},"line_color":{"type":"value","value":"navy"},"line_alpha":{"type":"value","value":0.5},"fill_color":{"type":"value","value":"navy"},"fill_alpha":{"type":"value","value":0.5},"hatch_color":{"type":"value","value":"navy"},"hatch_alpha":{"type":"value","value":0.5},"marker":{"type":"value","value":"diamond"}}},"nonselection_glyph":{"type":"object","name":"Scatter","id":"p1652","attributes":{"x":{"type":"field","field":"x"},"y":{"type":"field","field":"y"},"size":{"type":"value","value":10},"line_color":{"type":"value","value":"navy"},"line_alpha":{"type":"value","value":0.1},"fill_color":{"type":"value","value":"navy"},"fill_alpha":{"type":"value","value":0.1},"hatch_color":{"type":"value","value":"navy"},"hatch_alpha":{"type":"value","value":0.1},"marker":{"type":"value","value":"diamond"}}},"muted_glyph":{"type":"object","name":"Scatter","id":"p1653","attributes":{"x":{"type":"field","field":"x"},"y":{"type":"field","field":"y"},"size":{"type":"value","value":10},"line_color":{"type":"value","value":"navy"},"line_alpha":{"type":"value","value":0.2},"fill_color":{"type":"value","value":"navy"},"fill_alpha":{"type":"value","value":0.2},"hatch_color":{"type":"value","value":"navy"},"hatch_alpha":{"type":"value","value":0.2},"marker":{"type":"value","value":"diamond"}}}}}],"toolbar":{"type":"object","name":"Toolbar","id":"p1622","attributes":{"tools":[{"type":"object","name":"PanTool","id":"p1635"},{"type":"object","name":"WheelZoomTool","id":"p1636","attributes":{"renderers":"auto"}},{"type":"object","name":"BoxZoomTool","id":"p1637","attributes":{"overlay":{"type":"object","name":"BoxAnnotation","id":"p1638","attributes":{"syncable":false,"line_color":"black","line_alpha":1.0,"line_width":2,"line_dash":[4,4],"fill_color":"lightgrey","fill_alpha":0.5,"level":"overlay","visible":false,"left":{"type":"number","value":"nan"},"right":{"type":"number","value":"nan"},"top":{"type":"number","value":"nan"},"bottom":{"type":"number","value":"nan"},"left_units":"canvas","right_units":"canvas","top_units":"canvas","bottom_units":"canvas","handles":{"type":"object","name":"BoxInteractionHandles","id":"p1644","attributes":{"all":{"type":"object","name":"AreaVisuals","id":"p1643","attributes":{"fill_color":"white","hover_fill_color":"lightgray"}}}}}}}},{"type":"object","name":"SaveTool","id":"p1645"},{"type":"object","name":"ResetTool","id":"p1646"},{"type":"object","name":"HelpTool","id":"p1647"}]}},"left":[{"type":"object","name":"LinearAxis","id":"p1630","attributes":{"ticker":{"type":"object","name":"BasicTicker","id":"p1631","attributes":{"mantissas":[1,2,5]}},"formatter":{"type":"object","name":"BasicTickFormatter","id":"p1632"},"axis_label":"Y-axis","major_label_policy":{"type":"object","name":"AllLabels","id":"p1633"}}}],"below":[{"type":"object","name":"LinearAxis","id":"p1625","attributes":{"ticker":{"type":"object","name":"BasicTicker","id":"p1626","attributes":{"mantissas":[1,2,5]}},"formatter":{"type":"object","name":"BasicTickFormatter","id":"p1627"},"axis_label":"X-axis","major_label_policy":{"type":"object","name":"AllLabels","id":"p1628"}}}],"center":[{"type":"object","name":"Grid","id":"p1629","attributes":{"axis":{"id":"p1625"}}},{"type":"object","name":"Grid","id":"p1634","attributes":{"dimension":1,"axis":{"id":"p1630"}}}]}}]}}
+    </script>
+    <script>
+      (function() {
+        const fn = function() {
+          Bokeh.safely(function() {
+            (function(root) {
+              function embed_document(root) {
+              const docs_json = document.getElementById('e3c09cc2-ec1e-428e-a6b7-7f052f4e171e').textContent;
+              const render_items = [{"docid":"2627049c-0871-4018-9064-356a4fcfb27a","roots":{"p1614":"b34834fb-9d3b-4251-8c6b-9df82a57cecc"},"root_ids":["p1614"]}];
+              root.Bokeh.embed.embed_items(docs_json, render_items);
+              }
+              if (root.Bokeh !== undefined) {
+                embed_document(root);
+              } else {
+                let attempts = 0;
+                const timer = setInterval(function(root) {
+                  if (root.Bokeh !== undefined) {
+                    clearInterval(timer);
+                    embed_document(root);
+                  } else {
+                    attempts++;
+                    if (attempts > 100) {
+                      clearInterval(timer);
+                      console.log("Bokeh: ERROR: Unable to run BokehJS code because BokehJS library is missing");
+                    }
+                  }
+                }, 10, root)
+              }
+            })(window);
+          });
+        };
+        if (document.readyState != "loading") fn();
+        else document.addEventListener("DOMContentLoaded", fn);
+      })();
+    </script>
+  </body>
+</html>

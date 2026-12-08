@@ -1,0 +1,10 @@
+[project]
+name = "opencv"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-contrib-python>=5.1.0.95",
+    "pandas>=3.1.1",
+    "scipy>=1.18.1",
+]
